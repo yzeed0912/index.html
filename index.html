@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وزارة الداخلية - نظام SM المركزي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg-dark: #030712; --bg-card: #0b1528; --accent-green: #16a34a; --accent-blue: #38bdf8; --text-white: #ffffff; --border-color: #1e293b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-white); padding-bottom: 80px; }
+        .container { max-width: 412px; margin: auto; padding: 20px; }
+        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
+        .btn { width: 100%; padding: 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-top: 10px; color: white; transition: 0.3s; }
+        .input { width: 100%; background: #030712; border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; color: white; margin-top: 5px; }
+        .hidden { display: none; }
+        h2 { color: var(--accent-blue); margin-bottom: 10px; font-size: 1.2rem; }
+        .result-box { background: #060d1a; padding: 15px; border-radius: 8px; margin-top: 10px; border: 1px solid var(--accent-green); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align: center; margin: 20px 0;">وزارة الداخلية SM</h1>
+    
+    <div class="card">
+        <h2><i class="fa-solid fa-list-check"></i> قائمة المطلوبين</h2>
+        <button class="btn" style="background: var(--accent-blue);" onclick="toggleView('wantedList')">عرض المطلوبين</button>
+        <div id="wantedList" class="hidden" style="margin-top:15px; color:#ef4444; font-weight:bold;">
+            <p>حالياً: لا يوجد مطلوبين في النظام.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><i class="fa-solid fa-pen-to-square"></i> رفع بلاغ جنائي</h2>
+        <input type="text" id="discordName" class="input" placeholder="اسم حسابك ديسكورد">
+        <textarea id="reportDesc" class="input" placeholder="وصف البلاغ..." rows="3"></textarea>
+        <button class="btn" style="background: var(--accent-green);" onclick="submitReport()">إرسال البلاغ</button>
+    </div>
+
+    <div class="card">
+        <h2><i class="fa-solid fa-wallet"></i> تطبيق سدادي</h2>
+        <input type="text" id="fullName" class="input" placeholder="الاسم الثلاثي">
+        <input type="text" id="idNum" class="input" placeholder="رقم الهوية">
+        <button class="btn" style="background: #eab308;" onclick="checkFines()">استعلام عن المخالفات</button>
+        <div id="finesResult" class="hidden result-box"></div>
+    </div>
+</div>
+
+<script>
+    function toggleView(id) { 
+        document.getElementById(id).classList.toggle('hidden'); 
+    }
+
+    function submitReport() {
+        const name = document.getElementById('discordName').value;
+        const desc = document.getElementById('reportDesc').value;
+        if(name && desc) {
+            alert('تم رفع البلاغ بنجاح يا ' + name + '\nجاري إرسال البلاغ للعمليات...');
+            document.getElementById('discordName').value = '';
+            document.getElementById('reportDesc').value = '';
+        } else {
+            alert('يرجى تعبئة جميع الحقول!');
+        }
+    }
+
+    function checkFines() {
+        const name = document.getElementById('fullName').value;
+        const id = document.getElementById('idNum').value;
+        const res = document.getElementById('finesResult');
+        
+        if(name && id
